@@ -12,6 +12,7 @@ import {
   updateBlog,
   type BlogItem,
 } from "@/services/adminAPI";
+import MediaUpload from "@/components/MediaUpload";
 
 const empty = {
   title: "",
@@ -209,14 +210,12 @@ export default function AdminBlogsPage() {
                 className="mt-1.5 w-full rounded-lg border border-[#E2E5EA] px-3 py-2.5 text-sm font-normal"
               />
             </label>
-            <label className="block text-xs font-semibold text-[#5C6370]">
-              Image path
-              <input
-                value={form.image}
-                onChange={(e) => setForm({ ...form, image: e.target.value })}
-                className="mt-1.5 w-full rounded-lg border border-[#E2E5EA] px-3 py-2.5 text-sm font-normal"
-              />
-            </label>
+            <MediaUpload
+              label="Cover Image"
+              kind="image"
+              value={form.image}
+              onChange={(v) => setForm({ ...form, image: v })}
+            />
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
